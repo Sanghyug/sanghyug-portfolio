@@ -1,4 +1,5 @@
 // src/data/portfolioData.ts
+import { naezzal4zzal } from "./naezzal4zzal";
 
 export const profileData = {
   name: "박상혁",
@@ -158,18 +159,20 @@ export const projectsData = [
   {
     id: "05",
     title: "내짤4짤 (Naezzal4zzal)",
-    type: "GIF 생성 웹앱",
-    stage: "발행 가능 단계",
-    role: "기획 · UX · 웹앱 구현",
-    tags: ["PWA", "Image Processing", "GIF Generator", "Rapid MVP"],
-    desc: "인생네컷 이미지를 불러와 네 장의 컷으로 자동 분리하고, 사용자가 보정한 뒤 움직이는 GIF로 변환해 주는 모바일 웹앱입니다. 1주일 만에 기획부터 배포까지 완료한 프로젝트입니다.",
+    type: "네컷사진 GIF · AI 영상 웹앱",
+    stage: "기본 GIF 공개 · AI 영상 제한 시범 운영",
+    role: "기획 · UX · AI 연동 · 웹앱 구현",
+    tags: ["PWA", "Photo Booth GIF", "AI Video", "Image to Video"],
+    desc: naezzal4zzal.description,
+    availabilityNote: naezzal4zzal.availability,
     youtubeId: "Y3gz8kXnp_o",
-    liveUrl: "https://naezzal4zzal-web.vercel.app",
+    videoLabel: "GIF 기능 소개 영상",
+    liveUrl: naezzal4zzal.url,
     githubUrl: "https://github.com/Sanghyug/naezzal4zzal-web",
-    wikiUrl: "https://github.com/Sanghyug/naezzal4zzal-web/wiki",
+    wikiUrl: naezzal4zzal.wikiPath,
     slug: "naezzal4zzal",
 
-    icon: "/projects/naezzal4zzal/icon.png",
+    icon: "/projects/naezzal4zzal/app-icon.webp",
 
     screens: [
       "/projects/naezzal4zzal/screen1.jpg",

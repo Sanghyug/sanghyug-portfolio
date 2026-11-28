@@ -1,4 +1,5 @@
 export const metadata = {
+  alternates: { canonical: "/wiki/mom-is-flower" },
   title: "Mom Is Flower | AI Flower Identification App",
   description:
     "Mom Is Flower is a Korean AI web app that identifies flowers from photos, explains flower meanings, and creates shareable flower cards.",

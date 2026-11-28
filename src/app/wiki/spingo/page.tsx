@@ -1,4 +1,5 @@
 export const metadata = {
+  alternates: { canonical: "/wiki/spingo" },
   title: "SpinGo | Circus Plate Spinning Game",
   description:
     "SpinGo is a casual mobile game inspired by circus plate spinning. Swipe to spin plates, keep balance, and avoid falling or flying away.",

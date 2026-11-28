@@ -1,7 +1,29 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projectsData } from "../../../data/portfolio";
+
+type ProjectParams = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return projectsData.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: ProjectParams): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projectsData.find((item) => item.slug === slug);
+  if (!project) notFound();
+  const title = `${project.title} — ${project.type}`;
+  const url = `/projects/${project.slug}`;
+  return {
+    title,
+    description: project.desc,
+    alternates: { canonical: url },
+    openGraph: { title, description: project.desc, url, type: "website", images: [{ url: project.icon, alt: `${project.title} 앱 아이콘` }] },
+    twitter: { card: "summary", title, description: project.desc, images: [project.icon] },
+  };
+}
 
 export default async function ProjectDetailPage({
   params,
@@ -22,11 +44,11 @@ export default async function ProjectDetailPage({
   return (
     <main className="min-h-screen bg-[#f5f2ec] text-[#1f2a37]">
       <nav className="fixed left-0 top-0 z-50 w-full border-b border-black/10 bg-[#f5f2ec]/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-12">
-          <Link href="/" className="font-black">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-12 md:py-4">
+          <Link href="/" className="shrink-0 font-black">
             ← PARK SANGHYUG
           </Link>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
@@ -45,7 +67,7 @@ export default async function ProjectDetailPage({
                 rel="noreferrer"
                 className="rounded-full bg-[#1f2a37] px-5 py-2 text-sm font-bold text-white"
               >
-                Demo Video
+                {project.videoLabel || "Demo Video"}
               </a>
             )}
 
@@ -95,7 +117,7 @@ export default async function ProjectDetailPage({
         </div>
       </nav>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24 pt-32 md:px-12">
+      <section className="mx-auto max-w-7xl px-6 pb-24 pt-44 md:px-12 md:pt-32">
         <div className="grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="lg:sticky lg:top-28">
             <div className="flex items-center gap-5">
@@ -110,7 +132,7 @@ export default async function ProjectDetailPage({
                 <p className="text-sm font-bold text-[#a6413a]">
                   PROJECT {project.id}
                 </p>
-                <h1 className="mt-2 text-5xl font-black">{project.title}</h1>
+                <h1 className="mt-2 break-words text-3xl font-black sm:text-5xl">{project.title}</h1>
               </div>
             </div>
 
@@ -118,6 +140,8 @@ export default async function ProjectDetailPage({
             <p className="mt-6 text-lg leading-9 text-[#59616d]">
               {project.desc}
             </p>
+            {project.availabilityNote && <p className="mt-5 rounded-2xl border border-[#e2d4de] bg-white p-4 text-sm leading-7 text-[#665263]">{project.availabilityNote}</p>}
+            {project.slug === "naezzal4zzal" && <Link href="/wiki/naezzal4zzal" className="mt-5 inline-block font-bold text-[#a6413a] underline underline-offset-4">사용 방법과 기능 자세히 보기</Link>}
 
             <div className="mt-8 grid grid-cols-2 gap-3">
               <Info label="Stage" value={project.stage} />
@@ -169,10 +193,11 @@ export default async function ProjectDetailPage({
 
             {project.youtubeId && (
               <div className="mt-10 overflow-hidden rounded-[2rem] bg-black shadow-2xl">
+                {project.videoLabel && <h2 className="bg-white px-5 py-4 text-base font-bold">{project.videoLabel}</h2>}
                 <div className="aspect-video">
                   <iframe
                     src={`https://www.youtube.com/embed/${project.youtubeId}`}
-                    title={`${project.title} Demo`}
+                    title={`${project.title} ${project.videoLabel || "Demo"}`}
                     className="h-full w-full"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
