@@ -1,3 +1,5 @@
+import { serviceUrls } from "../../../data/live-services";
+
 export const metadata = {
   alternates: { canonical: "/wiki/mom-is-flower" },
   title: "Mom Is Flower | AI Flower Identification App",
@@ -95,8 +97,8 @@ export default function MomIsFlowerWikiPage() {
 
       <ul>
         <li>
-          <a href="https://mom-is-flower.vercel.app/" target="_blank">
-            Open Mom Is Flower
+          <a href={serviceUrls.momIsFlower} target="_blank" rel="noopener noreferrer">
+            Open Mom Is Flower · momisflower.com
           </a>
         </li>
         <li>

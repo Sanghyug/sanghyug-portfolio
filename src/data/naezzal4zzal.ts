@@ -1,7 +1,9 @@
+import { serviceUrls } from "./live-services";
+
 export const naezzal4zzal = {
   name: "내짤4짤",
   englishName: "Naezzal4zzal",
-  url: "https://4zzal.com/",
+  url: serviceUrls.naezzal4zzal,
   wikiPath: "/wiki/naezzal4zzal",
   updated: "2026-11-28",
   tagline: "AI 영상 생성의 즐거운 경험, 내짤4짤",

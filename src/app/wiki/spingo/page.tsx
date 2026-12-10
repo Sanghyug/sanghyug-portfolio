@@ -2,7 +2,7 @@ export const metadata = {
   alternates: { canonical: "/wiki/spingo" },
   title: "SpinGo | Circus Plate Spinning Game",
   description:
-    "SpinGo is a casual mobile game inspired by circus plate spinning. Swipe to spin plates, keep balance, and avoid falling or flying away.",
+    "SpinGo is a circus plate-spinning game. Its renewal starts with five plates, changing dishes, and a mischievous monkey. The renewed version is in mobile testing.",
 };
 
 export default function SpinGoWikiPage() {
@@ -12,7 +12,8 @@ export default function SpinGoWikiPage() {
 
       <p>
         <strong>SpinGo</strong> is a casual mobile game inspired by circus plate
-        spinning. The player swipes to spin plates and must keep them balanced.
+        spinning. The player moves the poles to spin plates and must keep them balanced.
+        A renewed cartoon-style circus version is currently in mobile testing.
       </p>
 
       <p>
@@ -40,8 +41,9 @@ export default function SpinGoWikiPage() {
 
       <p>
         The player must repeatedly swipe to maintain the correct rotation speed
-        while reacting to changing difficulty, multiple plates, and interference
-        mechanics.
+        while managing five plates from the start. Over time, plates change into
+        bowls and rectangular trays. Holding a pole for 0.7 seconds defends it
+        from the monkey while another finger can keep other dishes spinning.
       </p>
 
       <h2>Key mechanics</h2>
@@ -50,10 +52,10 @@ export default function SpinGoWikiPage() {
         <li>Swipe to spin plates</li>
         <li>Too slow: the plate falls</li>
         <li>Too fast: the plate flies away</li>
-        <li>Multiple plates appear as the game progresses</li>
-        <li>Wind can reduce plate speed</li>
+        <li>Five plates from the start</li>
+        <li>Plates change into bowls and rectangular trays</li>
         <li>A monkey can interfere with the spinning pole</li>
-        <li>Brain Stimulus Mode adds simple multiplication challenges</li>
+        <li>Hold a pole to defend it while spinning others with another finger</li>
       </ul>
 
       <h2>Who is it for?</h2>
@@ -73,7 +75,8 @@ export default function SpinGoWikiPage() {
         <li>Developer: BamnamuLab</li>
         <li>Type: Casual mobile game</li>
         <li>Main topic: Circus plate spinning and arcade balance</li>
-        <li>Platform: Android closed testing / Google Play</li>
+        <li>Platform: Android; renewed circus version in mobile testing</li>
+        <li>The Google Play link and existing videos refer to the earlier release</li>
         <li>Engine: Flutter / Flame</li>
       </ul>
 
@@ -85,7 +88,7 @@ export default function SpinGoWikiPage() {
             href="https://play.google.com/store/apps/details?id=com.bamnamulab.spingo"
             target="_blank"
           >
-            Open SpinGo on Google Play
+            Open the existing SpinGo release on Google Play
           </a>
         </li>
         <li>

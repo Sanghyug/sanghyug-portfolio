@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { projectsData } from "../../data/portfolio";
+
 export const metadata = {
   title: "BamnamuLab Wiki | AI Apps and Indie Games",
   description:
@@ -35,6 +38,18 @@ export default function BamnamuLabWikiPage() {
         <li>
           <a href="/wiki/spingo">SpinGo: Circus Plate Spinning Game</a>
         </li>
+      </ul>
+
+      <h2>Official websites</h2>
+      <ul>
+        {projectsData.filter((project) => project.liveUrl).map((project) => (
+          <li key={project.slug}>
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              {project.title} · {new URL(project.liveUrl!).hostname}
+            </a>
+            {" — "}<Link href={`/projects/${project.slug}`}>Project details</Link>
+          </li>
+        ))}
       </ul>
 
       <h2>About BamnamuLab</h2>

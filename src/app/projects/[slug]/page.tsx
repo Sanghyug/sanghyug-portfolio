@@ -56,7 +56,7 @@ export default async function ProjectDetailPage({
                 rel="noreferrer"
                 className="rounded-full bg-[#a6413a] px-5 py-2 text-sm font-bold text-white"
               >
-                Live App
+                공식 사이트 ↗
               </a>
             )}
 
@@ -140,6 +140,12 @@ export default async function ProjectDetailPage({
             <p className="mt-6 text-lg leading-9 text-[#59616d]">
               {project.desc}
             </p>
+            {project.liveUrl && (
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-[#a6413a]/25 bg-white px-5 py-4 font-bold text-[#a6413a]">
+                <span>직접 체험하기 ↗</span>
+                <span className="break-all text-sm text-[#59616d]">{new URL(project.liveUrl).hostname}</span>
+              </a>
+            )}
             {project.availabilityNote && <p className="mt-5 rounded-2xl border border-[#e2d4de] bg-white p-4 text-sm leading-7 text-[#665263]">{project.availabilityNote}</p>}
             {project.slug === "naezzal4zzal" && <Link href="/wiki/naezzal4zzal" className="mt-5 inline-block font-bold text-[#a6413a] underline underline-offset-4">사용 방법과 기능 자세히 보기</Link>}
 
@@ -161,6 +167,16 @@ export default async function ProjectDetailPage({
           </div>
 
           <div>
+            {project.features && (
+              <section className="rounded-[2rem] border border-black/10 bg-white p-8 shadow-sm">
+                <h2 className="text-2xl font-black">이렇게 즐겨요</h2>
+                <ul className="mt-6 space-y-4">
+                  {project.features.map((feature) => (
+                    <li key={feature} className="rounded-2xl bg-[#f5f2ec] px-5 py-4 text-base leading-7 text-[#59616d]">{feature}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
             {isLandscape ? (
               <div className="space-y-6">
                 {project.screens.map((screen, index) => (

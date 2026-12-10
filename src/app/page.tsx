@@ -80,15 +80,14 @@ export default function HomePage() {
         <SectionTitle
           eyebrow="PRODUCTS"
           title="Project Gallery"
-          desc="각 프로젝트를 선택하면 상세 소개 페이지로 이동합니다."
+          desc="프로젝트의 이야기를 살펴보고, 공개된 서비스는 공식 사이트에서 바로 체험해 보세요."
         />
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projectsData.map((project) => (
-            <Link
+            <article
               key={project.slug}
-              href={`/projects/${project.slug}`}
-              className="group rounded-[2rem] border border-black/10 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+              className="group flex flex-col rounded-[2rem] border border-black/10 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
             >
               <div className="flex items-center gap-4">
                 <Image
@@ -102,7 +101,9 @@ export default function HomePage() {
                   <p className="text-xs font-bold text-[#a6413a]">
                     PROJECT {project.id}
                   </p>
-                  <h3 className="mt-1 text-2xl font-black">{project.title}</h3>
+                  <h3 className="mt-1 text-2xl font-black">
+                    <Link href={`/projects/${project.slug}`} className="hover:underline">{project.title}</Link>
+                  </h3>
                 </div>
               </div>
 
@@ -124,10 +125,21 @@ export default function HomePage() {
                 ))}
               </div>
 
-              <p className="mt-7 text-sm font-black text-[#a6413a] group-hover:underline">
-                자세히 보기 →
-              </p>
-            </Link>
+              <div className="mt-auto pt-7">
+                <p className="mb-4 text-xs font-semibold leading-5 text-[#66707c]">{project.stage}</p>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Link href={`/projects/${project.slug}`} className="text-sm font-black text-[#a6413a] hover:underline">
+                    자세히 보기 →
+                  </Link>
+                  {project.liveUrl && (
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#1f2a37] px-4 py-2 text-sm font-bold text-white" aria-label={`${project.title} 공식 사이트 열기 (새 창)`}>
+                      사이트 열기 ↗
+                    </a>
+                  )}
+                </div>
+                {project.liveUrl && <p className="mt-3 break-all text-xs text-[#66707c]">{new URL(project.liveUrl).hostname}</p>}
+              </div>
+            </article>
           ))}
         </div>
       </section>
