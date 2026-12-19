@@ -113,6 +113,10 @@ export default function HomePage() {
                 {project.desc}
               </p>
 
+              {project.slug === "spingo" && (
+                <p className="mt-3 text-sm font-bold text-[#a6413a]">{project.stage}</p>
+              )}
+
               <div className="mt-6 flex flex-wrap gap-2">
                 {project.tags.slice(0, 3).map((tag) => (
                   <span

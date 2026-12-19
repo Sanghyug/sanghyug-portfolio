@@ -1,7 +1,36 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projectsData } from "../../../data/portfolio";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projectsData.find((item) => item.slug === slug);
+  if (!project) notFound();
+  if (project.slug !== "spingo") return {};
+
+  return {
+    title: project.title,
+    description: project.desc,
+    alternates: { canonical: "/projects/spingo" },
+    openGraph: {
+      title: project.title,
+      description: project.desc,
+      url: "/projects/spingo",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.desc,
+    },
+  };
+}
 
 export default async function ProjectDetailPage({
   params,
@@ -22,11 +51,11 @@ export default async function ProjectDetailPage({
   return (
     <main className="min-h-screen bg-[#f5f2ec] text-[#1f2a37]">
       <nav className="fixed left-0 top-0 z-50 w-full border-b border-black/10 bg-[#f5f2ec]/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-12">
+        <div className={`mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-12 ${project.slug === "spingo" ? "flex-wrap gap-3" : ""}`}>
           <Link href="/" className="font-black">
             ← PARK SANGHYUG
           </Link>
-          <div className="flex gap-2">
+          <div className={`flex gap-2 ${project.slug === "spingo" ? "flex-wrap" : ""}`}>
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
@@ -38,7 +67,7 @@ export default async function ProjectDetailPage({
               </a>
             )}
 
-            {project.youtubeId && (
+            {project.youtubeId && project.slug !== "spingo" && (
               <a
                 href={`https://youtu.be/${project.youtubeId}`}
                 target="_blank"
@@ -70,21 +99,10 @@ export default async function ProjectDetailPage({
                 Google Play
               </a>
             )}
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full bg-[#24292f] px-5 py-2 text-sm font-bold text-white"
-              >
-                GitHub
-              </a>
-            )}
-
             {project.wikiUrl && (
               <a
                 href={project.wikiUrl}
-                target="_blank"
+                target={project.wikiUrl.startsWith("/") ? undefined : "_blank"}
                 rel="noreferrer"
                 className="rounded-full bg-[#6b5b95] px-5 py-2 text-sm font-bold text-white"
               >
@@ -104,13 +122,13 @@ export default async function ProjectDetailPage({
                 alt={`${project.title} icon`}
                 width={96}
                 height={96}
-                className="rounded-3xl shadow-xl"
+                className={`rounded-3xl shadow-xl ${project.slug === "spingo" ? "shrink-0" : ""}`}
               />
-              <div>
+              <div className={project.slug === "spingo" ? "min-w-0" : undefined}>
                 <p className="text-sm font-bold text-[#a6413a]">
                   PROJECT {project.id}
                 </p>
-                <h1 className="mt-2 text-5xl font-black">{project.title}</h1>
+                <h1 className={`mt-2 font-black ${project.slug === "spingo" ? "break-words text-3xl sm:text-5xl" : "text-5xl"}`}>{project.title}</h1>
               </div>
             </div>
 
@@ -118,6 +136,12 @@ export default async function ProjectDetailPage({
             <p className="mt-6 text-lg leading-9 text-[#59616d]">
               {project.desc}
             </p>
+
+            {project.availabilityNote && (
+              <div className="mt-6 rounded-2xl border border-black/10 bg-white p-5 text-sm leading-7 text-[#59616d]">
+                {project.availabilityNote}
+              </div>
+            )}
 
             <div className="mt-8 grid grid-cols-2 gap-3">
               <Info label="Stage" value={project.stage} />
@@ -172,7 +196,7 @@ export default async function ProjectDetailPage({
                 <div className="aspect-video">
                   <iframe
                     src={`https://www.youtube.com/embed/${project.youtubeId}`}
-                    title={`${project.title} Demo`}
+                    title={project.slug === "spingo" ? "SpinGo 접시를 돌려라 게임 소개 영상" : `${project.title} Demo`}
                     className="h-full w-full"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
