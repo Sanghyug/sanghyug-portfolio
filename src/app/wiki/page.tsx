@@ -1,7 +1,11 @@
+import Link from "next/link";
+import { projectsData } from "../../data/portfolio";
+
 export const metadata = {
   title: "BamnamuLab Wiki | AI Apps and Indie Games",
   description:
     "BamnamuLab Wiki is a public knowledge base for AI web apps and indie games created by Korean indie developer Sanghyug Park.",
+  alternates: { canonical: "/wiki" },
 };
 
 export default function BamnamuLabWikiPage() {
@@ -17,7 +21,7 @@ export default function BamnamuLabWikiPage() {
       <p>
         This wiki explains the purpose, features, and background of small
         independent projects such as flower identification apps, photo booth GIF
-        makers, and casual mobile games.
+        and AI video makers, and casual mobile games.
       </p>
 
       <h2>Projects</h2>
@@ -29,11 +33,23 @@ export default function BamnamuLabWikiPage() {
           </a>
         </li>
         <li>
-          <a href="/wiki/naezzal4zzal">Naezzal4zzal: Photo Booth GIF Maker</a>
+          <a href="/wiki/naezzal4zzal">내짤4짤 (Naezzal4zzal): Photo Booth GIF &amp; AI Video Maker</a>
         </li>
         <li>
           <a href="/wiki/spingo">SpinGo: Circus Plate Spinning Game</a>
         </li>
+      </ul>
+
+      <h2>Official websites</h2>
+      <ul>
+        {projectsData.filter((project) => project.liveUrl).map((project) => (
+          <li key={project.slug}>
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              {project.title} · {new URL(project.liveUrl!).hostname}
+            </a>
+            {" — "}<Link href={`/projects/${project.slug}`}>Project details</Link>
+          </li>
+        ))}
       </ul>
 
       <h2>About BamnamuLab</h2>

@@ -1,4 +1,6 @@
 // src/data/portfolioData.ts
+import { naezzal4zzal } from "./naezzal4zzal";
+import { serviceUrls } from "./live-services";
 
 export const profileData = {
   name: "박상혁",
@@ -68,16 +70,40 @@ export const profileData = {
   ],
 };
 
-export const projectsData = [
+export type PortfolioProject = {
+  id: string;
+  title: string;
+  type: string;
+  stage: string;
+  role: string;
+  tags: string[];
+  desc: string;
+  slug: string;
+  icon: string;
+  screens: string[];
+  screenType?: "portrait" | "landscape";
+  liveUrl?: string;
+  youtubeId?: string;
+  youtubeShorts?: string;
+  videoLabel?: string;
+  playStoreUrl?: string;
+  githubUrl?: string;
+  wikiUrl?: string;
+  availabilityNote?: string;
+  features?: string[];
+};
+
+export const projectsData: PortfolioProject[] = [
   {
     id: "01",
-    title: "나의 달 (myMoon)",
+    title: "나의 달 (Mea Luna)",
     type: "3D 웹앱 / 감성 콘텐츠",
-    stage: "발행 가능 단계",
+    stage: "공개 서비스 중",
     role: "기획 · UX · 구현 · 백엔드",
     tags: ["3D Web App", "Moon Phase", "Emotional UX", "Backend Admin"],
     desc: "달에 대한 오해를 풀고, 오늘의 달을 감성적으로 관측하게 하는 3D 웹앱입니다. 내가 태어난 날의 달이 전하는 메시지와 달의 위상 기반 오늘의 운세를 제공합니다.",
     youtubeId: "4HMGJysskHU",
+    liveUrl: serviceUrls.mymoon,
 
     slug: "mymoon",
     icon: "/projects/mymoon/icon.png",
@@ -99,7 +125,7 @@ export const projectsData = [
       "Flame Game Engine",
       "Physics Interaction",
       "Casual Game",
-      "Google Play Closed Test",
+      "Google Play",
     ],
     desc: "서커스의 막이 오르면 접시 다섯 개가 한꺼번에 돌아갑니다. 막대를 손가락으로 쓸어 접시마다 속도를 맞춰 보세요. 너무 느리면 떨어지고, 너무 빠르면 날아갑니다. 다섯 개를 얼마나 오래 돌릴 수 있을까요?",
     availabilityNote: "서커스 접시돌리기의 긴장감을 손끝으로 느낄 수 있도록 접시와 사발, 쟁반의 회전 속도를 각각 조정했습니다. 한 손으로 원숭이가 흔드는 막대를 누르면서 다른 손으로 접시를 돌릴 수 있도록 멀티터치도 구현했습니다. 2026년 12월 16일, 서커스 리뉴얼 버전을 Google Play에 정식 출시했습니다.",
@@ -111,9 +137,7 @@ export const projectsData = [
     slug: "spingo",
     icon: "/projects/spingo/icon.png",
     screens: [
-      "/projects/spingo/screen1.jpg",
-      "/projects/spingo/screen2.jpg",
-      "/projects/spingo/screen3.jpg",
+      "/projects/spingo/circus-preview.png",
     ],
     screenType: "landscape",
   },
@@ -125,7 +149,7 @@ export const projectsData = [
     role: "AI Flow · UX · 백엔드 연동",
     tags: ["LLM Mediation Flow", "Emotional UX", "Firebase", "Cloud Run"],
     desc: "청소년 또래 관계 갈등을 예방·중재·회복하는 AI 기반 플랫폼입니다. 사건과 감정을 정리하고 공동 중재 대화를 통해 관계 보고서를 생성합니다. 토스 심사 대기 중입니다.",
-    youtubeId: "XuWvK5Nwn3k",
+    youtubeId: "ARbE5tWZ9TE",
 
     slug: "between",
     icon: "/projects/between/icon.png",
@@ -158,18 +182,20 @@ export const projectsData = [
   {
     id: "05",
     title: "내짤4짤 (Naezzal4zzal)",
-    type: "GIF 생성 웹앱",
-    stage: "발행 가능 단계",
-    role: "기획 · UX · 웹앱 구현",
-    tags: ["PWA", "Image Processing", "GIF Generator", "Rapid MVP"],
-    desc: "인생네컷 이미지를 불러와 네 장의 컷으로 자동 분리하고, 사용자가 보정한 뒤 움직이는 GIF로 변환해 주는 모바일 웹앱입니다. 1주일 만에 기획부터 배포까지 완료한 프로젝트입니다.",
+    type: "네컷사진 GIF · AI 영상 웹앱",
+    stage: "기본 GIF 공개 · AI 영상 제한 시범 운영",
+    role: "기획 · UX · AI 연동 · 웹앱 구현",
+    tags: ["PWA", "Photo Booth GIF", "AI Video", "Image to Video"],
+    desc: naezzal4zzal.description,
+    availabilityNote: naezzal4zzal.availability,
     youtubeId: "Y3gz8kXnp_o",
-    liveUrl: "https://naezzal4zzal-web.vercel.app",
+    videoLabel: "GIF 기능 소개 영상",
+    liveUrl: naezzal4zzal.url,
     githubUrl: "https://github.com/Sanghyug/naezzal4zzal-web",
-    wikiUrl: "https://github.com/Sanghyug/naezzal4zzal-web/wiki",
+    wikiUrl: naezzal4zzal.wikiPath,
     slug: "naezzal4zzal",
 
-    icon: "/projects/naezzal4zzal/icon.png",
+    icon: "/projects/naezzal4zzal/app-icon.webp",
 
     screens: [
       "/projects/naezzal4zzal/screen1.jpg",
@@ -184,9 +210,9 @@ export const projectsData = [
     stage: "공개 서비스 중",
     role: "기획 · UX · AI 연동 · PWA 구현",
     tags: ["AI Vision", "Flower Recognition", "PWA", "Emotional Card"],
-    desc: "길가의 꽃을 사진으로 찍으면 AI가 꽃 이름과 꽃말을 찾아주고, 꽃 이야기를 담은 감성 카드를 만들어주는 모바일 웹앱입니다. 사진 저장과 공유, 공유 보상형 꽃 이야기 기능을 통해 일상 속 발견을 기록하는 서비스입니다.",
+    desc: "길가의 꽃을 사진으로 찍으면 AI가 꽃 이름과 꽃말, 꽃 이야기를 찾아주는 모바일 웹앱입니다. 하루 5회 무료로 꽃을 알아보고, 감성적인 꽃 카드를 저장하거나 공유하며 나만의 들꽃 도감을 만들 수 있습니다.",
     youtubeShorts: "GzvrMSzJCA4",
-    liveUrl: "https://mom-is-flower.vercel.app",
+    liveUrl: serviceUrls.momIsFlower,
     githubUrl: "https://github.com/Sanghyug/mom-is-flower-app",
     wikiUrl: "https://github.com/Sanghyug/mom-is-flower-app/wiki",
     slug: "mom-is-flower",
@@ -198,5 +224,26 @@ export const projectsData = [
       "/projects/mom-is-flower/screen4.jpg",
     ],
     screenType: "portrait",
+  },
+  {
+    id: "07",
+    title: "ChantKPop",
+    type: "한글 놀이 · 손글씨 응원판 웹앱",
+    stage: "공개 서비스 중",
+    role: "기획 · UX · 게임 · 다국어 웹앱 구현",
+    tags: ["K-pop", "Hangul Game", "Fan Sign", "PWA"],
+    desc: "K-pop을 좋아하는 팬들이 한글을 읽고 쓰며 놀 수 있는 웹앱입니다. 한글 원리 체험과 글자 게임, 손글씨 응원판 만들기를 제공하고, 최애 그룹과 관련 소식을 여러 언어로 만나볼 수 있습니다.",
+    liveUrl: serviceUrls.chantkpop,
+    githubUrl: "https://github.com/Sanghyug/ChantK-Pop",
+    slug: "chantkpop",
+    icon: "/projects/chantkpop/icon.png",
+    screens: [],
+    features: [
+      "한글의 자음과 모음을 익히는 원리 체험",
+      "글자를 조합하며 즐기는 한글 게임",
+      "직접 쓰고 저장·공유하는 손글씨 응원판",
+      "최애 그룹 선택과 K-pop 소식",
+      "7개 UI 언어와 모바일 브라우저 지원",
+    ],
   },
 ];
