@@ -73,7 +73,7 @@ export default function Naezzal4zzalWikiPage() {
           <p className="mt-4 text-lg leading-8">{app.description}</p>
           <p className="mt-3 text-sm text-[#746674]">Naezzal4zzal · 4zzal · 읽는 이름: 내짤넷짤</p>
           <a href={app.url} className="mt-6 inline-flex rounded-full bg-[#d82d76] px-6 py-3 font-bold text-white">4zzal.com에서 시작하기 →</a>
-          <p className="mt-5 text-sm text-[#746674]">소개 업데이트: <time dateTime={app.updated}>2026년 11월 28일</time></p>
+          <p className="mt-5 text-sm text-[#746674]">소개 업데이트: <time dateTime={app.updated}>2026년 12월 26일</time></p>
         </header>
         <aside className="mt-8 rounded-2xl border border-[#ead8e6] bg-white p-5 text-sm leading-7" aria-label="현재 이용 안내">
           <strong className="block text-[#73527c]">현재 이용 안내</strong>{app.availability}
@@ -102,12 +102,12 @@ export default function Naezzal4zzalWikiPage() {
           <h2 id="english-summary" className="text-2xl font-bold">Naezzal4zzal: Photo Booth GIF &amp; AI Video Maker</h2>
           <p className="mt-4">Naezzal4zzal (내짤4짤, also called 4zzal) is a mobile-friendly web app by BamnamuLab, created by Sanghyug Park. Its official website is <a className="font-bold underline" href={app.url}>4zzal.com</a>.</p>
           <p className="mt-3">Capture or upload a 1×4 photo booth strip or a 2×2 four-cut photo, review the extracted frames, and create a GIF that cycles through them. The separate AI video feature generates movement in photorealistic or illustrated animation styles.</p>
-          <p className="mt-3">As of November 28, 2026, basic editing and GIF creation are free without sign-in. AI video creation is in a limited pilot using sign-in and credits; paid credit purchases are not yet available. Results can be saved and shared.</p>
+          <p className="mt-3">As of December 26, 2026, basic editing and GIF creation are free without sign-in. AI video uses Kakao Login and credits. Kakao Pay merchant approval was received on December 24; payment integration and pre-launch testing are underway. Paid credit purchases are not yet live.</p>
         </section>
         <footer className="mt-12 border-t border-[#eadce5] pt-8">
           <p className="text-xl font-bold text-[#9d3568]">{app.tagline}</p>
           <p className="mt-3 leading-7">친구들과 찍은 사진에 새로운 움직임을 더하고, 추억을 함께 나누는 경험을 만듭니다.</p>
-          <div className="mt-5 flex flex-wrap gap-5 text-sm font-semibold"><a href={app.url} className="underline underline-offset-4">공식 앱 · 4zzal.com</a><Link href="/projects/naezzal4zzal" className="underline underline-offset-4">프로젝트와 GIF 소개 영상</Link><a href="https://github.com/Sanghyug/naezzal4zzal-web" className="underline underline-offset-4">GitHub</a></div>
+          <div className="mt-5 flex flex-wrap gap-5 text-sm font-semibold"><a href={app.url} className="underline underline-offset-4">공식 앱 · 4zzal.com</a><Link href="/projects/naezzal4zzal" className="underline underline-offset-4">프로젝트와 GIF 소개 영상</Link></div>
         </footer>
       </article>
     </main>

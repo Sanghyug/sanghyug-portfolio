@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...["", "/naezzal4zzal", "/mom-is-flower", "/spingo"].map((path) => ({
       url: `${siteUrl}/wiki${path}`,
-      lastModified: path === "/naezzal4zzal" ? "2026-11-28" : portfolioUpdatedAt,
+      lastModified: portfolioUpdatedAt,
       changeFrequency: "monthly" as const,
       priority: path === "/naezzal4zzal" ? 0.9 : 0.7,
     })),

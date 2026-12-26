@@ -131,7 +131,7 @@ export default async function ProjectDetailPage({
             </p>
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-[#a6413a]/25 bg-white px-5 py-4 font-bold text-[#a6413a]">
-                <span>직접 체험하기 ↗</span>
+                <span>{project.slug === "bogople" ? "공식 사이트 ↗" : "직접 체험하기 ↗"}</span>
                 <span className="break-all text-sm text-[#59616d]">{new URL(project.liveUrl).hostname}</span>
               </a>
             )}
@@ -158,7 +158,7 @@ export default async function ProjectDetailPage({
           <div>
             {project.features && (
               <section className="rounded-[2rem] border border-black/10 bg-white p-8 shadow-sm">
-                <h2 className="text-2xl font-black">이렇게 즐겨요</h2>
+                <h2 className="text-2xl font-black">주요 기능</h2>
                 <ul className="mt-6 space-y-4">
                   {project.features.map((feature) => (
                     <li key={feature} className="rounded-2xl bg-[#f5f2ec] px-5 py-4 text-base leading-7 text-[#59616d]">{feature}</li>

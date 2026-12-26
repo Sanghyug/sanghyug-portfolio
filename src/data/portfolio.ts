@@ -6,8 +6,8 @@ export const profileData = {
   name: "박상혁",
   englishName: "Sanghyug Park",
   title: "AI-NATIVE BUILDER",
-  subtitle: "From Zero to Builder in 8 Months",
-  mainHook: "AI와 함께 기획하고, 설계하고, 직접 구현한 제품 포트폴리오",
+  subtitle: "From Idea to Real Products",
+  mainHook: "AI와 함께 일상의 아이디어를 실제 서비스로 만드는 밤나무랩. 기획부터 개발, 출시, 운영과 사업화까지 직접 이어갑니다.",
   email: "airtory@naver.com",
   phone: "010-2208-2347",
   aboutMe: [
@@ -27,7 +27,7 @@ export const profileData = {
       step: "03",
       role: "Builder",
       title: "AI와 함께 앱, 게임, 플랫폼 MVP를 직접 구현하는 사람",
-      desc: "최근 저는 AI Agent와 함께 기획, UX 설계, 개발, 특허, 사업화까지 직접 실행하는 방식으로 피봇했습니다. 제품을 상상만 하지 않고 AI와 함께 직접 만듭니다.",
+      desc: "2026년 10월 밤나무랩을 창업했습니다. AI와 협업하며 기획, UX, 구현, 배포와 운영을 직접 이끌고 있습니다. 현재 내짤4짤과 보고플의 사업화에 집중하고 있습니다.",
     },
   ],
   aiWorkflow: [
@@ -41,7 +41,7 @@ export const profileData = {
       num: "02",
       role: "풀스택 개발자 에이전트",
       detail:
-        "Flutter/React 코드 아키텍처 설계, Firebase 및 백엔드 인프라 구축, 알고리즘 구현",
+        "Flutter/React 코드 아키텍처 설계, Firebase·Supabase 및 백엔드 인프라 구축, 알고리즘 구현",
     },
     {
       num: "03",
@@ -59,13 +59,13 @@ export const profileData = {
       num: "05",
       role: "사업전략 에이전트",
       detail:
-        "비즈니스 모델 정교화, 정부 지원 사업계획서 공략 문항 정리, 투자 유치용 피치덱 구성",
+        "비즈니스 모델 정교화, 결제 연동과 출시 준비, 제휴 제안 및 투자 유치용 피치덱 구성",
     },
     {
       num: "06",
       role: "특허출원 에이전트",
       detail:
-        "AI와 명세서를 작성해 직접 출원. '특허로' 온라인 접수와 70% 감면을 활용해 낮은 비용으로 특허출원",
+        "AI와 명세서를 작성하고 특허 출원 절차를 직접 진행한 경험",
     },
   ],
 };
@@ -93,7 +93,23 @@ export type PortfolioProject = {
   features?: string[];
 };
 
-export const projectsData: PortfolioProject[] = [
+const projects: PortfolioProject[] = [
+  {
+    id: "08",
+    title: "보고플 (Bogople)",
+    type: "추억 사진을 감성 AI 영상으로",
+    stage: "서비스 공개 준비 · 카카오페이 심사 신청",
+    role: "기획 · UX · AI 영상 연동 · 사업화",
+    tags: ["AI Video", "카카오 로그인", "가족·반려동물", "PWA"],
+    desc: "그리운 가족, 친구, 반려동물의 사진에 자연스러운 움직임을 더해 다시 꺼내 볼 수 있는 짧은 영상으로 만드는 서비스입니다. 중장년층도 쉽게 이용하도록 큰 버튼과 단계별 제작 흐름을 설계했습니다.",
+    availabilityNote: "카카오 로그인 및 5초·10초 영상 제작 흐름을 구현했습니다. 현재 서비스 오픈을 준비 중이며 카카오페이 가맹점 심사를 별도로 신청했습니다. 일반 이용 및 결제 가능 여부는 공식 사이트 안내를 확인해 주세요.",
+    liveUrl: serviceUrls.bogople,
+    slug: "bogople",
+    icon: "/projects/bogople/icon.webp",
+    screens: ["/projects/bogople/home-header.webp"],
+    screenType: "landscape",
+    features: ["사진을 촬영하거나 불러오기", "사진 속 추억을 바탕으로 5초·10초 영상 만들기", "영상 제작 전 AI 추천과 연출 선택", "완성한 영상 보관 및 가족·지인과 공유"],
+  },
   {
     id: "01",
     title: "나의 달 (Mea Luna)",
@@ -118,7 +134,7 @@ export const projectsData: PortfolioProject[] = [
     id: "02",
     title: "SpinGo : 접시를 돌려라",
     type: "물리 기반 캐주얼 아케이드 게임",
-    stage: "Google Play 정식 출시 · Android",
+    stage: "Google Play 출시 · 서커스 리뉴얼 프로모션 중",
     role: "1인 개발 · 기획부터 출시·운영까지",
     tags: [
       "Flutter",
@@ -128,7 +144,7 @@ export const projectsData: PortfolioProject[] = [
       "Google Play",
     ],
     desc: "서커스의 막이 오르면 접시 다섯 개가 한꺼번에 돌아갑니다. 막대를 손가락으로 쓸어 접시마다 속도를 맞춰 보세요. 너무 느리면 떨어지고, 너무 빠르면 날아갑니다. 다섯 개를 얼마나 오래 돌릴 수 있을까요?",
-    availabilityNote: "서커스 접시돌리기의 긴장감을 손끝으로 느낄 수 있도록 접시와 사발, 쟁반의 회전 속도를 각각 조정했습니다. 한 손으로 원숭이가 흔드는 막대를 누르면서 다른 손으로 접시를 돌릴 수 있도록 멀티터치도 구현했습니다. 2026년 12월 16일, 서커스 리뉴얼 버전을 Google Play에 정식 출시했습니다.",
+    availabilityNote: "서커스 접시돌리기의 긴장감을 손끝으로 느낄 수 있도록 접시와 사발, 쟁반의 회전 속도를 각각 조정했습니다. 한 손으로 원숭이가 흔드는 막대를 누르면서 다른 손으로 접시를 돌릴 수 있도록 멀티터치도 구현했습니다. 2026년 12월 16일, 서커스 리뉴얼 버전을 Google Play에 정식 출시했습니다. 12월 24일부터 2027년 1월 21일까지 Google Play 프로모션 콘텐츠 이벤트를 진행합니다. 한국어·영어 등 5개 언어의 쇼츠도 제작했습니다.",
     youtubeId: "m_AYVCYjcfA",
     youtubeShorts: "Vk_raQFCmYA",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.bamnamulab.spingo",
@@ -145,10 +161,10 @@ export const projectsData: PortfolioProject[] = [
     id: "03",
     title: "비트윈 (B'tween)",
     type: "AI 관계중재 솔루션",
-    stage: "Phase 1 완성 (LLM 연계)",
+    stage: "Phase 1 프로토타입 (LLM 연계)",
     role: "AI Flow · UX · 백엔드 연동",
     tags: ["LLM Mediation Flow", "Emotional UX", "Firebase", "Cloud Run"],
-    desc: "청소년 또래 관계 갈등을 예방·중재·회복하는 AI 기반 플랫폼입니다. 사건과 감정을 정리하고 공동 중재 대화를 통해 관계 보고서를 생성합니다. 토스 심사 대기 중입니다.",
+    desc: "청소년 또래 관계 갈등을 예방·중재·회복하는 AI 기반 플랫폼입니다. 사건과 감정을 정리하고 공동 중재 대화를 통해 관계 보고서를 생성합니다. 프로토타입 단계의 프로젝트입니다.",
     youtubeId: "ARbE5tWZ9TE",
 
     slug: "between",
@@ -164,10 +180,10 @@ export const projectsData: PortfolioProject[] = [
     id: "04",
     title: "비빔팡 (Bibimpang)",
     type: "K-Food 매치3 게임",
-    stage: "불고기, 떡볶이 등 13개 한식 레시피 완성",
+    stage: "13개 한식 레시피 구현 · 리뉴얼 개발 중",
     role: "기획 · 게임 로직 · 사업화",
     tags: ["Match3", "K-Food", "Reward Commerce", "O2O Marketing"],
-    desc: "한식 양념을 퍼즐 타일로 활용해 자연스럽게 레시피를 학습하는 매치3 게임입니다. 완성 보상을 쿠폰 및 제품 구매로 연결하는 O2O 마케팅 플랫폼 구조입니다.",
+    desc: "한식 양념을 퍼즐 타일로 활용해 자연스럽게 레시피를 학습하는 매치3 게임입니다. 완성 보상을 쿠폰 및 제품 구매로 연결하는 O2O 마케팅을 구상하고 있으며, 리뉴얼 버전을 개발 중입니다.",
     youtubeId: "opFPo7WVhQU",
 
     icon: "/projects/bibimpang/icon.png",
@@ -183,15 +199,14 @@ export const projectsData: PortfolioProject[] = [
     id: "05",
     title: "내짤4짤 (Naezzal4zzal)",
     type: "네컷사진 GIF · AI 영상 웹앱",
-    stage: "기본 GIF 공개 · AI 영상 제한 시범 운영",
+    stage: "GIF 공개 · 카카오페이 심사 통과 · 결제 검증 중",
     role: "기획 · UX · AI 연동 · 웹앱 구현",
-    tags: ["PWA", "Photo Booth GIF", "AI Video", "Image to Video"],
+    tags: ["AI Video", "카카오 로그인", "카카오페이 연동", "PWA", "Photo Booth GIF"],
     desc: naezzal4zzal.description,
     availabilityNote: naezzal4zzal.availability,
     youtubeId: "Y3gz8kXnp_o",
     videoLabel: "GIF 기능 소개 영상",
     liveUrl: naezzal4zzal.url,
-    githubUrl: "https://github.com/Sanghyug/naezzal4zzal-web",
     wikiUrl: naezzal4zzal.wikiPath,
     slug: "naezzal4zzal",
 
@@ -234,7 +249,6 @@ export const projectsData: PortfolioProject[] = [
     tags: ["K-pop", "Hangul Game", "Fan Sign", "PWA"],
     desc: "K-pop을 좋아하는 팬들이 한글을 읽고 쓰며 놀 수 있는 웹앱입니다. 한글 원리 체험과 글자 게임, 손글씨 응원판 만들기를 제공하고, 최애 그룹과 관련 소식을 여러 언어로 만나볼 수 있습니다.",
     liveUrl: serviceUrls.chantkpop,
-    githubUrl: "https://github.com/Sanghyug/ChantK-Pop",
     slug: "chantkpop",
     icon: "/projects/chantkpop/icon.png",
     screens: [],
@@ -247,3 +261,7 @@ export const projectsData: PortfolioProject[] = [
     ],
   },
 ];
+
+// Display current commercialization priorities first, while preserving stable project IDs and URLs.
+const order = ["naezzal4zzal", "bogople", "spingo", "chantkpop", "mymoon", "mom-is-flower", "bibimpang", "between"];
+export const projectsData = [...projects].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));

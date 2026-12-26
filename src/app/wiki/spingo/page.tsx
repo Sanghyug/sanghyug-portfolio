@@ -37,6 +37,7 @@ export default function SpinGoWikiPage() {
       <h2>About the project</h2>
       <p>I designed, developed, and published SpinGo as a solo developer at BamnamuLab. I used Flutter and Flame to give each type of dish its own rhythm and added multi-touch controls so players can defend one pole while spinning another.</p>
       <p>The circus edition launched on Google Play for Android on December 16, 2026.</p>
+      <p>A Google Play promotional content event runs from December 24, 2026 to January 21, 2027.</p>
 
       <h2>Links</h2>
       <ul>
@@ -48,7 +49,7 @@ export default function SpinGoWikiPage() {
       <h2>한국어 소개</h2>
       <p>밤나무랩이 기획부터 개발, 출시까지 1인으로 진행한 안드로이드 게임입니다. Flutter와 Flame으로 서커스 무대 위 다섯 개의 접시를 구현했습니다.</p>
       <p>손가락으로 막대를 쓸어 접시를 돌려 보세요. 접시가 사발이나 쟁반으로 바뀌면 손놀림도 달라집니다. 사발은 천천히, 쟁반은 빠르게 돌려야 합니다. 원숭이가 막대를 흔들 때는 그 막대를 꾹 누르고 다른 손가락으로 나머지 접시를 돌리세요. 공연이 끝나면 세계 순위표에서 내 기록을 확인할 수 있습니다.</p>
-      <p>서커스 리뉴얼 버전은 2026년 12월 16일 Google Play에 정식 출시됐습니다.</p>
+      <p>서커스 리뉴얼 버전은 2026년 12월 16일 Google Play에 정식 출시됐습니다. 2026년 12월 24일부터 2027년 1월 21일까지 Google Play 프로모션 콘텐츠 이벤트를 진행합니다.</p>
       <p><a href={playStoreUrl} target="_blank" rel="noreferrer">Google Play에서 다운로드</a></p>
     </main>
   );
