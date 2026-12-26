@@ -85,6 +85,7 @@ export type PortfolioProject = {
   liveUrl?: string;
   youtubeId?: string;
   youtubeShorts?: string;
+  shortsLabel?: string;
   videoLabel?: string;
   playStoreUrl?: string;
   githubUrl?: string;
@@ -103,6 +104,8 @@ const projects: PortfolioProject[] = [
     tags: ["AI Video", "카카오 로그인", "가족·반려동물", "PWA"],
     desc: "그리운 가족, 친구, 반려동물의 사진에 자연스러운 움직임을 더해 다시 꺼내 볼 수 있는 짧은 영상으로 만드는 서비스입니다. 중장년층도 쉽게 이용하도록 큰 버튼과 단계별 제작 흐름을 설계했습니다.",
     availabilityNote: "카카오 로그인 및 5초·10초 영상 제작 흐름을 구현했습니다. 현재 서비스 오픈을 준비 중이며 카카오페이 가맹점 심사를 별도로 신청했습니다. 일반 이용 및 결제 가능 여부는 공식 사이트 안내를 확인해 주세요.",
+    youtubeShorts: "2g5kzsFAbic",
+    shortsLabel: "보고플 홍보 Shorts",
     liveUrl: serviceUrls.bogople,
     slug: "bogople",
     icon: "/projects/bogople/icon.webp",
@@ -145,8 +148,10 @@ const projects: PortfolioProject[] = [
     ],
     desc: "서커스의 막이 오르면 접시 다섯 개가 한꺼번에 돌아갑니다. 막대를 손가락으로 쓸어 접시마다 속도를 맞춰 보세요. 너무 느리면 떨어지고, 너무 빠르면 날아갑니다. 다섯 개를 얼마나 오래 돌릴 수 있을까요?",
     availabilityNote: "서커스 접시돌리기의 긴장감을 손끝으로 느낄 수 있도록 접시와 사발, 쟁반의 회전 속도를 각각 조정했습니다. 한 손으로 원숭이가 흔드는 막대를 누르면서 다른 손으로 접시를 돌릴 수 있도록 멀티터치도 구현했습니다. 2026년 12월 16일, 서커스 리뉴얼 버전을 Google Play에 정식 출시했습니다. 12월 24일부터 2027년 1월 21일까지 Google Play 프로모션 콘텐츠 이벤트를 진행합니다. 한국어·영어 등 5개 언어의 쇼츠도 제작했습니다.",
-    youtubeId: "m_AYVCYjcfA",
+    youtubeId: "M5BMPtCx62Y",
+    videoLabel: "SpinGo 홍보 영상",
     youtubeShorts: "Vk_raQFCmYA",
+    shortsLabel: "SpinGo 홍보 Shorts",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.bamnamulab.spingo",
     wikiUrl: "/wiki/spingo",
 
@@ -204,8 +209,8 @@ const projects: PortfolioProject[] = [
     tags: ["AI Video", "카카오 로그인", "카카오페이 연동", "PWA", "Photo Booth GIF"],
     desc: naezzal4zzal.description,
     availabilityNote: naezzal4zzal.availability,
-    youtubeId: "Y3gz8kXnp_o",
-    videoLabel: "GIF 기능 소개 영상",
+    youtubeShorts: "b5bisJiFSAI",
+    shortsLabel: "내짤4짤 홍보 Shorts",
     liveUrl: naezzal4zzal.url,
     wikiUrl: naezzal4zzal.wikiPath,
     slug: "naezzal4zzal",

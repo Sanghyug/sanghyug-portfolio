@@ -107,7 +107,7 @@ export default function Naezzal4zzalWikiPage() {
         <footer className="mt-12 border-t border-[#eadce5] pt-8">
           <p className="text-xl font-bold text-[#9d3568]">{app.tagline}</p>
           <p className="mt-3 leading-7">친구들과 찍은 사진에 새로운 움직임을 더하고, 추억을 함께 나누는 경험을 만듭니다.</p>
-          <div className="mt-5 flex flex-wrap gap-5 text-sm font-semibold"><a href={app.url} className="underline underline-offset-4">공식 앱 · 4zzal.com</a><Link href="/projects/naezzal4zzal" className="underline underline-offset-4">프로젝트와 GIF 소개 영상</Link></div>
+          <div className="mt-5 flex flex-wrap gap-5 text-sm font-semibold"><a href={app.url} className="underline underline-offset-4">공식 앱 · 4zzal.com</a><Link href="/projects/naezzal4zzal" className="underline underline-offset-4">프로젝트 소개와 홍보 영상</Link></div>
         </footer>
       </article>
     </main>

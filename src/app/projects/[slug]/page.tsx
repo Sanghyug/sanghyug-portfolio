@@ -60,14 +60,14 @@ export default async function ProjectDetailPage({
               </a>
             )}
 
-            {project.youtubeId && project.slug !== "spingo" && (
+            {project.youtubeId && (
               <a
                 href={`https://youtu.be/${project.youtubeId}`}
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-full bg-[#1f2a37] px-5 py-2 text-sm font-bold text-white"
               >
-                {project.videoLabel || "Demo Video"}
+                {project.videoLabel || "Demo Video"} ↗
               </a>
             )}
 
@@ -78,7 +78,7 @@ export default async function ProjectDetailPage({
                 rel="noreferrer"
                 className="rounded-full bg-[#ff0033] px-5 py-2 text-sm font-bold text-white"
               >
-                Shorts
+                {project.shortsLabel ? "홍보 Shorts ↗" : "Shorts"}
               </a>
             )}
 
@@ -205,10 +205,22 @@ export default async function ProjectDetailPage({
                     title={project.slug === "spingo" ? "SpinGo 접시를 돌려라 게임 소개 영상" : `${project.title} ${project.videoLabel || "Demo"}`}
                     className="h-full w-full"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    loading="lazy"
                     allowFullScreen
                   />
                 </div>
               </div>
+            )}
+            {project.youtubeShorts && project.shortsLabel && (
+              <section className="mt-10 rounded-[2rem] border border-black/10 bg-white p-5 shadow-sm sm:p-7" aria-label={project.shortsLabel}>
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="text-xl font-black">{project.shortsLabel}</h2>
+                  <a href={`https://youtube.com/shorts/${project.youtubeShorts}`} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-[#a6413a] underline underline-offset-4">YouTube에서 보기 ↗</a>
+                </div>
+                <div className="mx-auto aspect-[9/16] w-full max-w-[360px] overflow-hidden rounded-2xl bg-black">
+                  <iframe src={`https://www.youtube.com/embed/${project.youtubeShorts}`} title={project.shortsLabel} className="h-full w-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+                </div>
+              </section>
             )}
           </div>
         </div>

@@ -126,6 +126,12 @@ export default function HomePage() {
                     </a>
                   )}
                 </div>
+                {project.shortsLabel && project.youtubeShorts && (
+                  <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-black/10 pt-4 text-sm font-bold text-[#a6413a]">
+                    <a href={`https://youtube.com/shorts/${project.youtubeShorts}`} target="_blank" rel="noopener noreferrer" className="hover:underline">홍보 Shorts ↗</a>
+                    {project.youtubeId && <a href={`https://youtu.be/${project.youtubeId}`} target="_blank" rel="noopener noreferrer" className="hover:underline">홍보 영상 ↗</a>}
+                  </div>
+                )}
                 {project.liveUrl && <p className="mt-3 break-all text-xs text-[#66707c]">{new URL(project.liveUrl).hostname}</p>}
               </div>
             </article>
